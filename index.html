@@ -66,7 +66,35 @@ header p {
     @media (max-width: 600px) {
       h1 { font-size: 30px; }
       header { padding: 50px 15px; }
-    }
+    }.galeri-kuliner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.galeri-kuliner figure {
+  margin: 0;
+  padding: 12px;
+  background: #1c3045;
+  border-radius: 12px;
+  border: 1px solid #e8bd68;
+}
+
+.galeri-kuliner img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.galeri-kuliner figcaption {
+  padding: 12px 5px;
+  text-align: center;
+  color: #e8bd68;
+  font-weight: bold;
+}
   </style>
 </head>
 <body>
@@ -157,21 +185,38 @@ header p {
 </section>
 
 <section id="portofolio">
-  <h2>Portofolio Profesional</h2>
-  <div class="card">
-    <h3>Portofolio Kuliner</h3>
-    <p>Dokumentasi hasil masakan dan kegiatan
-    profesional di dapur akan ditambahkan.</p>
-  </div>
-  <div class="card">
-    <h3>Portofolio Hospitality</h3>
-    <p>Dokumentasi pengalaman pelayanan tamu
-    dan supervisi operasional akan ditambahkan.</p>
-  </div>
-  <div class="card">
-    <h3>Portofolio Akademik</h3>
-    <p>Dokumentasi kegiatan dan proyek perkuliahan
-    Administrasi Perkantoran Digital akan ditambahkan.</p>
+  <h2>Galeri Portofolio Kuliner</h2>
+  <p>Dokumentasi kegiatan kuliner dan referensi pengembangan keterampilan profesional.</p>
+
+  <div class="galeri-kuliner">
+
+    <figure>
+      <a href="20251019_084617.jpg" target="_blank" rel="noopener noreferrer">
+        <img src="20251019_084617.jpg"
+             alt="Dokumentasi persiapan aneka makanan"
+             loading="lazy">
+      </a>
+      <figcaption>Persiapan Aneka Makanan</figcaption>
+    </figure>
+
+    <figure>
+      <a href="FB_IMG_1766942760743.jpg" target="_blank" rel="noopener noreferrer">
+        <img src="FB_IMG_1766942760743.jpg"
+             alt="Referensi teknik pemotongan bahan makanan"
+             loading="lazy">
+      </a>
+      <figcaption>Referensi French Knife Cuts</figcaption>
+    </figure>
+
+    <figure>
+      <a href="20251101_113227.jpg" target="_blank" rel="noopener noreferrer">
+        <img src="20251101_113227.jpg"
+             alt="Aneka donat dengan berbagai topping"
+             loading="lazy">
+      </a>
+      <figcaption>Kreasi Aneka Donat</figcaption>
+    </figure>
+
   </div>
 </section>
 
