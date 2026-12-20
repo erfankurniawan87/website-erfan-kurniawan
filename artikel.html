@@ -143,7 +143,9 @@ function bukaArtikel(tombol, id) {
 
   tombol.textContent = terbuka
     ? "Tutup Artikel"
-    : "Baca Selengkapnya";
+    <a href="artikel-002.html" class="tombol-artikel">
+  Baca Selengkapnya
+</a>
 
   tombol.setAttribute("aria-expanded", String(terbuka));
 }
