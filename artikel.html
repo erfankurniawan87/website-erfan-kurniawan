@@ -74,7 +74,32 @@
 
 .tombol-artikel:hover {
   background: #f5d590;
-} }
+} .pencarian-artikel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.pencarian-artikel input,
+.pencarian-artikel select {
+  flex: 1 1 250px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e8bd68;
+  background: #1c3045;
+  color: white;
+  font-size: 16px;
+}
+
+.pencarian-artikel input::placeholder {
+  color: #d0d7df;
+}
+
+#hasilPencarian {
+  color: #e8bd68;
+}}
   </style>
 </head>
 <body>
@@ -90,7 +115,29 @@
 </nav>
 
 <main>
-  <article>
+  <div class="pencarian-artikel">
+  <input
+    type="search"
+    id="cariArtikel"
+    placeholder="Cari judul artikel..."
+    aria-label="Cari artikel"
+  >
+
+  <select id="kategoriArtikel" aria-label="Pilih kategori">
+    <option value="semua">Semua Kategori</option>
+    <option value="Food & Beverage">Food & Beverage</option>
+    <option value="Manajemen Kuliner">Manajemen Kuliner</option>
+    <option value="Administrasi Perkantoran Digital">
+      Administrasi Perkantoran Digital
+    </option>
+    <option value="Kewirausahaan">Kewirausahaan</option>
+    <option value="Pendidikan">Pendidikan</option>
+  </select>
+</div>
+
+<p id="hasilPencarian" role="status" aria-live="polite"></p>
+  <article<article data-kategori="Food & Beverage">
+>
     <h2>Pengalaman dan Profesionalisme dalam Dunia Kuliner</h2>
     <p class="tanggal">Penulis: Erfan Kurniawan</p>
 
@@ -123,7 +170,7 @@
 </a>
    
   </article>
-  <article>
+  <article<article data-kategori="Manajemen Kuliner">
   <h2>Pentingnya Manajemen Dapur Profesional</h2>
   <p class="tanggal">
   Penulis: Erfan Kurniawan |
@@ -142,6 +189,44 @@
   <p>&copy; 2026 Erfan Kurniawan</p>
 </footer>
 
+<script>
+const cariArtikel = document.getElementById("cariArtikel");
+const kategoriArtikel = document.getElementById("kategoriArtikel");
+const daftarArtikel = document.querySelectorAll("main article");
+const hasilPencarian = document.getElementById("hasilPencarian");
 
+function filterArtikel() {
+  const kataKunci = cariArtikel.value.toLowerCase().trim();
+  const kategori = kategoriArtikel.value;
+  let jumlah = 0;
+
+  daftarArtikel.forEach(function(artikel) {
+    const judul = artikel.querySelector("h2");
+    const teksJudul = judul ? judul.textContent.toLowerCase() : "";
+    const kategoriData = artikel.dataset.kategori;
+
+    const cocokJudul = teksJudul.includes(kataKunci);
+    const cocokKategori =
+      kategori === "semua" || kategoriData === kategori;
+
+    const tampil = cocokJudul && cocokKategori;
+
+    artikel.hidden = !tampil;
+    artikel.style.display = tampil ? "" : "none";
+
+    if (tampil) jumlah++;
+  });
+
+  hasilPencarian.textContent =
+    jumlah === 0
+      ? "Tidak ada artikel yang ditemukan."
+      : jumlah + " artikel ditemukan.";
+}
+
+cariArtikel.addEventListener("input", filterArtikel);
+kategoriArtikel.addEventListener("change", filterArtikel);
+
+filterArtikel();
+</script>
 </body>
 </html>
