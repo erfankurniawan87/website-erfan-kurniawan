@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel | Erfan Kurniawan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101820;
+      color: white;
+      line-height: 1.7;
+    }
+    header {
+      background: #14263d;
+      padding: 45px 20px;
+      text-align: center;
+    }
+    h1, h2 { color: #e8bd68; }
+    nav {
+      background: #080e17;
+      padding: 15px;
+      text-align: center;
+    }
+    a { color: #e8bd68; }
+    nav a {
+      margin: 10px;
+      text-decoration: none;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px;
+    }
+    article {
+      background: #1c3045;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      border-left: 4px solid #e8bd68;
+    }
+    .tanggal { color: #d0d7df; }
+    .isi-artikel { display: none; }
+    .isi-artikel.terbuka { display: block; }
+    button {
+      background: #e8bd68;
+      color: #101820;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #080e17;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ARTIKEL ERFAN KURNIAWAN</h1>
+  <p>Berbagi Pengetahuan, Pengalaman, dan Inspirasi</p>
+</header>
+
+<nav>
+  <a href="index.html">Beranda</a>
+  <a href="artikel.html">Artikel</a>
+</nav>
+
+<main>
+  <article>
+    <h2>Pengalaman dan Profesionalisme dalam Dunia Kuliner</h2>
+    <p class="tanggal">Penulis: Erfan Kurniawan</p>
+
+    <p>
+      Dunia Food & Beverage membutuhkan keterampilan,
+      kedisiplinan, kreativitas, dan kerja sama tim.
+    </p>
+
+    <div class="isi-artikel" id="artikel1">
+      <p>
+        Pengalaman bekerja di bidang kuliner memberikan
+        banyak pelajaran mengenai pentingnya kualitas
+        pelayanan, kebersihan dapur, dan pengelolaan
+        bahan makanan.
+      </p>
+      <p>
+        Seorang profesional kuliner tidak hanya dituntut
+        mampu menghasilkan makanan berkualitas, tetapi
+        juga memahami manajemen operasional, pengendalian
+        biaya, serta koordinasi dengan anggota tim.
+      </p>
+      <p>
+        Melalui halaman ini, saya ingin berbagi
+        pengetahuan dan pengalaman yang bermanfaat
+        bagi pembaca yang tertarik pada dunia kuliner.
+      </p>
+    </div>
+
+    <button type="button"
+      aria-expanded="false"
+      aria-controls="artikel1"
+      onclick="bukaArtikel(this, 'artikel1')">
+      Baca Selengkapnya
+    </button>
+  </article>
+</main>
+
+<footer>
+  <p>&copy; 2026 Erfan Kurniawan</p>
+</footer>
+
+<script>
+function bukaArtikel(tombol, id) {
+  const isi = document.getElementById(id);
+  const terbuka = isi.classList.toggle("terbuka");
+
+  tombol.textContent = terbuka
+    ? "Tutup Artikel"
+    : "Baca Selengkapnya";
+
+  tombol.setAttribute("aria-expanded", String(terbuka));
+}
+</script>
+
+</body>
+</html>
