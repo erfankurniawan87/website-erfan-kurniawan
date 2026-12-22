@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erfankurniawan87.github.io/website-erfan-kurniawan/sitemap.xml
