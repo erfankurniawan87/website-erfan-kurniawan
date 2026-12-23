@@ -149,10 +149,25 @@ h2 {
   }
 }
 footer {
-  background: #080e17;
+  background: linear-gradient(135deg, #102a43, #080e17);
   text-align: center;
-  padding: 25px;
-  color: #cccccc;
+  padding: 40px 20px;
+  color: #e0e0e0;
+  border-top: 3px solid #d4af37;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+}
+
+footer a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+footer a:hover,
+footer a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {
